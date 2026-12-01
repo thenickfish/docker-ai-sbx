@@ -42,7 +42,7 @@ class TestImageAssertions(unittest.TestCase):
 
     def test_devbox_installed(self):
         r = subprocess.run("devbox version", shell=True, capture_output=True)
-        self.assertEqual(r.returncode, 0)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
     def test_nix_installed(self):
         r = subprocess.run("nix --version", shell=True, capture_output=True)
