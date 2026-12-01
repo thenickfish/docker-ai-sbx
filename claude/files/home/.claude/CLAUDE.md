@@ -9,6 +9,15 @@ This session runs inside an isolated Docker sandbox (Linux), not the user's host
 
 Before running any such command, either: (a) run it in a directory outside the shared workspace (scratchpad, `/tmp`, a container-local path) and copy only the platform-neutral results back, or (b) ask the user first if it must run in-place.
 
+To run devbox (e.g. tests) without touching the workspace, copy the project into the scratchpad, leaving out platform-specific dirs, and run it there:
+```
+tar --exclude=.devbox --exclude=.terraform --exclude=.git -cf - . | tar -xf - -C "$SCRATCH/copy"
+cd "$SCRATCH/copy" && devbox run test
+```
+Copy back only platform-neutral results (source edits, regenerated docs). Devbox needs `cache.nixos.org` and `github.com`; if either is blocked, follow the network rules below.
+
+Never print or echo tokens. If command output contains a credential (e.g. a nix `--option access-tokens` argument), do not repeat it and tell the user.
+
 ### Network access
 Outbound network is restricted to an allowlist. Blocked requests return HTTP 403.
 
@@ -20,6 +29,9 @@ sbx policy approval ls
 sbx policy approval respond <approval-id> --option <option-id>
 ```
 Wait for confirmation before proceeding. The sandbox can grant one-time or persistent approval for any domain.
+
+### Cross-repo issues
+You have access to create GitHub issues in other repos when a problem belongs there, e.g. to report problems with the sandbox setup (`thenickfish/docker-ai-sbx`) or with another repo the current work depends on.
 
 ## Local dev tools
 

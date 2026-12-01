@@ -2,6 +2,11 @@
 schemaVersion: "2"
 kind: mixin
 name: thenickfish-claude
+permissions:
+  network:
+    allow:
+      - cache.nixos.org # nix binary cache, needed by devbox
+      - github.com # flake inputs fetched by nix/devbox
 setup:
   install:
     - command: "echo 'unset GH_TOKEN' >> /etc/sandbox-persistent.sh"

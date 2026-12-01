@@ -16,7 +16,7 @@ sbx run claude --template ghcr.io/thenickfish/docker-ai-sbx-claude:latest --kit 
 Add to `~/.zshrc` to auto-create on first run and re-attach on subsequent runs:
 
 ```zsh
-claude() {
+sbx-claude() {
   local tmp=$(mktemp)
   sbx run claude --template ghcr.io/thenickfish/docker-ai-sbx-claude:latest --kit ghcr.io/thenickfish/docker-ai-sbx-claude-kit:latest 2>"$tmp" || {
     if grep -q "already exists" "$tmp"; then
@@ -44,6 +44,10 @@ sbx secret set-custom \
 ```
 
 The startup script unsets the proxy's `GH_TOKEN` sentinel so `gh` falls back to `GITHUB_TOKEN`. The proxy then substitutes the real token on outbound requests to `api.github.com`. Git push/fetch continue to work via the built-in `github` service secret.
+
+## Devbox network access
+
+The kit allows `cache.nixos.org` (nix binary cache) and `github.com` (flake inputs) so `devbox run` can fetch packages. Other domains need approval via `sbx policy approval`.
 
 ## Local build & run
 

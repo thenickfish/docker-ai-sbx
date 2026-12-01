@@ -69,6 +69,13 @@ class TestKitFiles(unittest.TestCase):
         self.assertIn("stop immediately", self.claude_md)
         self.assertIn("sbx policy approval ls", self.claude_md)
 
+    def test_claude_md_devbox_out_of_workspace_recipe(self):
+        self.assertIn("--exclude=.devbox", self.claude_md)
+        self.assertIn("cache.nixos.org", self.claude_md)
+
+    def test_claude_md_cross_repo_issues(self):
+        self.assertIn("### Cross-repo issues", self.claude_md)
+
     def test_claude_md_local_dev_tools_section(self):
         self.assertIn("## Local dev tools", self.claude_md)
 
@@ -102,6 +109,11 @@ class TestKitDeployment(unittest.TestCase):
 
     def test_schema_version(self):
         self.assertEqual(self.spec["schemaVersion"], "2")
+
+    def test_network_allows_nix_domains(self):
+        allow = self.spec["permissions"]["network"]["allow"]
+        self.assertIn("cache.nixos.org", allow)
+        self.assertIn("github.com", allow)
 
     def test_deployed_rtk_hook(self):
         settings = json.loads(SETTINGS.read_text())
