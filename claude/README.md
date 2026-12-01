@@ -13,19 +13,29 @@ sbx run claude --template ghcr.io/thenickfish/docker-ai-sbx-claude:latest --kit 
 
 ### Zsh alias
 
-Add to `~/.zshrc` to auto-create on first run and re-attach on subsequent runs:
+Add to `~/.zshrc`. Runs Claude in a sandbox for the current directory (`claude-<dir>`) using the latest image and kit. If that sandbox already exists you are asked to attach or delete and re-create it (re-creating is how you pick up new image/kit versions). Extra arguments go to Claude, e.g. `claude --resume`.
 
 ```zsh
 sbx-claude() {
-  local tmp=$(mktemp)
-  sbx run claude --template ghcr.io/thenickfish/docker-ai-sbx-claude:latest --kit ghcr.io/thenickfish/docker-ai-sbx-claude-kit:latest 2>"$tmp" || {
-    if grep -q "already exists" "$tmp"; then
-      sbx run claude
-    else
-      cat "$tmp" >&2
-    fi
-  }
-  rm -f "$tmp"
+  local name="claude-${PWD:t}"
+  name=${name//[^A-Za-z0-9.-]/-}
+  local -a args=()
+  (( $# )) && args=(-- "$@")
+
+  if sbx ls 2>/dev/null | awk -v n="$name" 'NR > 1 && $1 == n { f = 1 } END { exit !f }'; then
+    local choice
+    read -k 1 "choice?Sandbox '$name' exists. [a]ttach, [r]e-create, [c]ancel? "
+    echo
+    case $choice in
+      a|A) sbx run --name "$name" "${args[@]}"; return ;;
+      r|R) sbx rm --force "$name" || return ;;
+      *) return 0 ;;
+    esac
+  fi
+
+  sbx run claude --name "$name" \
+    --template ghcr.io/thenickfish/docker-ai-sbx-claude:latest \
+    --kit ghcr.io/thenickfish/docker-ai-sbx-claude-kit:latest "${args[@]}"
 }
 ```
 
@@ -54,13 +64,13 @@ The kit allows `cache.nixos.org` (nix binary cache) and `github.com` (flake inpu
 Neither command pushes images or the kit to the registry — both run entirely against local artifacts.
 
 ```bash
-devbox run run-claude-local   # build + load the template, run a sandbox against the local ./claude kit
+devbox run run-claude-local   # build + load the template, run a sandbox against the local ./claude-kit kit
 ```
 
 Equivalent raw command:
 
 ```bash
-docker buildx bake claude-local --load && docker image save sbx-claude:latest -o sbx-claude.tar && sbx template load sbx-claude.tar && sbx run claude --template sbx-claude:latest --kit ./claude
+docker buildx bake claude-local --load && docker image save sbx-claude:latest -o sbx-claude.tar && sbx template load sbx-claude.tar && sbx run claude --template sbx-claude:latest --kit ./claude-kit
 ```
 
 Remove sandbox: `sbx rm claude-sbx`

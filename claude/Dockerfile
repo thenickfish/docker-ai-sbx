@@ -1,5 +1,5 @@
 # https://docs.docker.com/ai/sandboxes/customize/templates/#build-a-custom-template
-FROM docker/sandbox-templates:claude-code@sha256:868e3f5ef10579e06903d42e86448851ed59319ab8b9fba6dea2772c449bb2a6 AS base
+FROM docker/sandbox-templates:claude-code@sha256:30ec2b1bb76e3993aff912c553a5c249ad95b595249a32fde7158eafb71bda25 AS base
 USER agent
 ENV PATH="/home/agent/.local/bin:${PATH}"
 
@@ -76,8 +76,8 @@ RUN FILENAME="op_linux_${TARGETARCH}_v${OP_VERSION}.zip" \
 
 # test stage — assertions only, not shipped
 FROM base AS test
-COPY --chown=agent:agent ["spec.yaml", "test.py", "./"]
-COPY --chown=agent:agent files/ ./files/
+COPY --chown=agent:agent test.py ./
+COPY --from=kit --chown=agent:agent spec.yaml ./kit-spec.yaml
 RUN pip install pyyaml --break-system-packages && python3 test.py
 
 # final image
