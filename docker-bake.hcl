@@ -2,15 +2,15 @@ variable "REGISTRY" { default = "ghcr.io/thenickfish" }
 variable "GIT_SHA"  { default = "latest" }
 
 # renovate: datasource=github-releases depName=rtk-ai/rtk
-variable "RTK_VERSION" { default = "v1.1.0" }
-variable "RTK_COMMIT"  { default = "753a3b0e939f2e4490fc24e3a1984010f40a103c" }
+variable "RTK_VERSION" { default = "v1.2.1" }
+variable "RTK_COMMIT"  { default = "d0f0399a5ff8cd1d81325a033f0b2d8864d665f6" }
 
 # renovate: datasource=github-tags depName=JuliusBrussee/caveman
-variable "CAVEMAN_VERSION" { default = "v4.0.1" }
-variable "CAVEMAN_COMMIT"  { default = "d262ab3882952a59312ff3537cd86d894523c5ab" }
+variable "CAVEMAN_VERSION" { default = "v4.2.0" }
+variable "CAVEMAN_COMMIT"  { default = "70f4f34e834893ea9af9f4fc6022266bd56d18b1" }
 
 # renovate: datasource=github-releases depName=jetify-com/devbox tracking=single
-variable "DEVBOX_VERSION" { default = "0.19.0" }
+variable "DEVBOX_VERSION" { default = "0.23.0" }
 
 # renovate: datasource=github-releases depName=NixOS/nix tracking=single
 variable "NIX_VERSION" { default = "2.35.2" }
