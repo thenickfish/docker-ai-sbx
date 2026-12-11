@@ -4,7 +4,7 @@ FROM docker/sandbox-templates:shell@sha256:7a248c96459694d181d9d51ffc9e530c0b9a4
 USER root
 
 # renovate: datasource=node depName=node tracking=single
-ARG NODE_VERSION="24.22.2"
+ARG NODE_VERSION="24.22.3"
 ARG TARGETARCH
 
 RUN apt-get update \

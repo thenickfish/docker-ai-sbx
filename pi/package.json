@@ -3,10 +3,10 @@
   "private": true,
   "dependencies": {
     "@ollama/pi-web-search": "0.0.5",
-    "pi-ollama": "0.2.0",
+    "pi-ollama": "0.3.0",
     "pi-powerline-footer": "0.22.0"
   },
   "devDependencies": {
-    "@earendil-works/pi-coding-agent": "1.5.0"
+    "@earendil-works/pi-coding-agent": "1.7.0"
   }
 }
